@@ -12,6 +12,8 @@ services:
         value: 22.16.0
       - key: DATABASE_URL
         value: file:./data/wm.db
+      - key: APP_URL
+        value: https://app.workingmom.it
       - key: DEMO_MODE
         value: "1"
       - key: DEMO_2FA_CODE
