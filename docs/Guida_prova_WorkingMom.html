@@ -1,0 +1,252 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Working Mom – Guida alla prova</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+@page{size:A4;margin:0}
+:root{--b:#5b4b8a;--b2:#3d3260;--n:#2b2248;--r:#ff85ab;--rl:#ffe6ee;--bl:#fdf7fa;--i:#3d4a50;--g:#5a6e74}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Figtree',-apple-system,'Helvetica Neue',Arial,sans-serif;color:var(--i);font-size:10.6pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:12mm 16mm 14mm}
+.page:last-child{page-break-after:auto}
+h1{font-size:30pt;line-height:1.08;color:var(--n);font-weight:800;letter-spacing:-.02em}
+h2{font-size:19pt;color:var(--n);font-weight:800;letter-spacing:-.01em;margin-bottom:3mm}
+h3{font-size:11.5pt;color:var(--n);font-weight:700;margin-bottom:1mm}
+p{margin-bottom:2.4mm}
+.kick{font-size:8.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--r);margin-bottom:2mm}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5mm}
+.head img{height:8mm}.head span{font-size:8.5pt;color:var(--g)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8pt;color:#9aa8ad}
+/* cover */
+.cover{background:linear-gradient(150deg,var(--n) 0%,var(--b2) 55%,var(--b) 100%);color:#fff;padding:0}
+.cover .top{padding:18mm 18mm 0}.cover .top img{height:11mm}
+.cover h1{color:#fff;font-size:38pt;margin-top:20mm}
+.cover .lead{font-size:13.5pt;color:#e8e2f3;max-width:120mm;margin-top:6mm;line-height:1.45}
+.cover .photo{position:absolute;left:0;right:0;bottom:0;height:118mm}
+.cover .photo img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.cover .url{position:absolute;left:18mm;bottom:12mm;background:#fff;color:var(--n);font-weight:700;padding:3.2mm 6mm;border-radius:99px;font-size:12pt;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:6mm}
+.step{border:1px solid #e6e0ee;border-radius:5mm;background:#fff;padding:9mm 5mm 0;position:relative;overflow:visible;box-shadow:0 2px 12px rgba(43,34,72,.07);display:flex;flex-direction:column}
+.step .num{position:absolute;top:-5mm;left:5mm;width:10mm;height:10mm;border-radius:50%;background:var(--b);color:#fff;font-weight:800;display:grid;place-items:center;font-size:12pt}
+.step p{font-size:9.6pt;color:var(--g)}
+.step img{width:calc(100% + 10mm);margin:auto -5mm 0;height:30mm;object-fit:cover;border-radius:0 0 5mm 5mm}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4mm}
+.who div{background:var(--bl);border-radius:4mm;padding:4.5mm}
+.who b{display:block;color:var(--b);font-size:10.5pt;margin-bottom:1mm}
+.who p{font-size:9.2pt;margin:0}
+.band{background:var(--n);color:#fff;border-radius:5mm;padding:5mm 7mm;margin-top:5mm}
+.band h3{color:#fff;font-size:12.5pt}.band p{color:#d8d0ea;margin:0;font-size:10pt}
+/* tables */
+table{width:100%;table-layout:auto;border-collapse:separate;border-spacing:0;font-size:9.4pt;margin-top:3mm;border:1px solid #e6e0ee;border-radius:3mm;overflow:hidden}
+th{background:var(--b);color:#fff;text-align:left;padding:2mm 3mm;font-weight:600;font-size:8.6pt;letter-spacing:.03em}
+td{padding:1.15mm 3mm;border-top:1px solid #efeaf5;vertical-align:top}
+tr:nth-child(even) td{background:#fbf9fd}
+code{font-family:'SF Mono',Menlo,monospace;background:#efeaf7;color:var(--b2);padding:.4mm 1.6mm;border-radius:1.5mm;font-size:9pt}
+.pill{display:inline-block;background:var(--rl);color:#b6285a;border-radius:99px;font-size:8pt;font-weight:700;padding:.3mm 2.4mm}
+.access{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:3mm 0 2mm}
+.access div{background:linear-gradient(150deg,var(--b),var(--b2));color:#fff;border-radius:4mm;padding:3.6mm 5mm}
+.access small{display:block;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:#cfc4e8;margin-bottom:1.5mm}
+.access b{font-size:13pt;word-break:break-all}
+.shot{border-radius:3.5mm;border:1px solid #e6e0ee;box-shadow:0 6px 22px rgba(43,34,72,.14);overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:8.4pt;color:var(--g);margin-top:1.6mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+ul.tick{list-style:none}ul.tick li{position:relative;padding-left:6mm;margin-bottom:1.6mm}
+ul.tick li:before{content:"✓";position:absolute;left:0;top:0;width:4mm;height:4mm;border-radius:50%;background:var(--r);color:#fff;font-size:7pt;font-weight:800;display:grid;place-items:center;line-height:4mm;text-align:center}
+ol.n{counter-reset:c;list-style:none}ol.n li{counter-increment:c;position:relative;padding-left:8mm;margin-bottom:2mm}
+ol.n li:before{content:counter(c);position:absolute;left:0;top:0;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--b);color:#fff;font-size:8.4pt;font-weight:700;text-align:center;line-height:5.4mm}
+.note{background:#fff7e8;border:1px solid #f3dfae;border-radius:3mm;padding:3.2mm 4mm;font-size:9.4pt;color:#6b5420;margin-top:4mm}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:4mm}
+.photos img{width:100%;height:20mm;object-fit:cover;border-radius:3mm}
+</style></head><body>
+
+<!-- COPERTINA -->
+<section class="page cover">
+  <div class="top"><img src="../public/brand/logo-orizzontale-bianco.svg" alt="Working Mom"></div>
+  <div style="padding:0 18mm">
+    <h1>Provala<br>tu stessa.</h1>
+    <p class="lead">Guida alla prova di Working Mom: la piattaforma che mette in contatto genitori, specialisti e aziende. Qui trovi come entrare, con quali utenti e cosa guardare.</p>
+  </div>
+  <div class="photo"><img src="../public/img/home.jpg" alt=""></div>
+  <div class="url">app.workingmom.it</div>
+</section>
+
+<!-- COS'È -->
+<section class="page">
+  <div class="head"><img src="../public/brand/logo-orizzontale.svg" alt=""><span>Guida alla prova</span></div>
+  <div class="kick">Cos'è</div>
+  <h2>Gli specialisti giusti per la tua famiglia, quando ne hai bisogno</h2>
+  <p>Working Mom è un servizio online dove mamme, papà e persone che lavorano trovano psicologi, logopedisti, consulenti del sonno, nutrizionisti e altri professionisti per ogni fase della genitorialità: dalla gravidanza al rientro al lavoro. Si sceglie lo specialista, si prenota <b>un primo colloquio gratuito di 20 minuti</b> e poi, se ci si trova bene, le sedute in videochiamata.</p>
+  <p>Le <b>aziende</b> possono offrire il servizio ai dipendenti con un codice: le prime sedute sono incluse e l'azienda vede solo numeri aggregati e anonimi, mai chi usa il servizio.</p>
+
+  <div class="grid3">
+    <div class="step"><span class="num">1</span><h3>Parlaci di te</h3><p>Un breve questionario riservato per capire di cosa hai bisogno: sonno, rientro al lavoro, carico mentale, coppia e altro.</p><img src="../public/img/aree/sonno-del-neonato-e-del-bambino.jpg" alt=""></div>
+    <div class="step"><span class="num">2</span><h3>Scegli il tuo specialista</h3><p>Ti proponiamo due o tre specialisti adatti a te. Guardi profilo e orari e scegli con chi ti senti più a tuo agio.</p><img src="../public/img/aree/rientro-al-lavoro-e-conciliazione-vita-lavoro.jpg" alt=""></div>
+    <div class="step"><span class="num">3</span><h3>Conoscetevi</h3><p>Un colloquio gratuito di 20 minuti, senza impegno. Poi prenoti le sedute e scrivi allo specialista in chat.</p><img src="../public/img/aree/gravidanza-e-post-partum.jpg" alt=""></div>
+  </div>
+
+  <div class="who">
+    <div><b>Per le persone</b><p>Questionario, proposte di specialisti, prenotazione, videochiamata, chat, diario e check-in.</p></div>
+    <div><b>Per gli specialisti</b><p>Candidatura, profilo, agenda, utenti seguiti, compensi e valutazioni.</p></div>
+    <div><b>Per le aziende</b><p>Codici per i dipendenti, crediti, indagini, eventi e report anonimi con indicatori.</p></div>
+  </div>
+
+  <div class="band"><h3>9 aree di supporto</h3><p>Sonno · Allattamento e svezzamento · Gravidanza e post-partum · Capricci e crescita emotiva · Rientro al lavoro · Inserimento al nido · Carico mentale e senso di colpa · Coppia dopo un figlio · Rapporto con i nonni</p></div>
+  <div class="photos">
+    <img src="../public/img/aree/allattamento-e-svezzamento.jpg" alt=""><img src="../public/img/aree/capricci-regole-e-crescita-emotiva.jpg" alt=""><img src="../public/img/aree/relazione-di-coppia-dopo-la-nascita-di-un-figlio.jpg" alt=""><img src="../public/img/aree/rapporto-con-i-nonni-e-la-famiglia-allargata.jpg" alt="">
+  </div>
+  <div class="foot"><span>Working Mom · Guida alla prova</span><span>2</span></div>
+</section>
+
+<!-- ACCESSO E UTENTI -->
+<section class="page">
+  <div class="head"><img src="../public/brand/logo-orizzontale.svg" alt=""><span>Guida alla prova</span></div>
+  <div class="kick">Come entrare</div>
+  <h2>Accesso e utenti di prova</h2>
+  <p>Apri il sito, premi <b>Accedi</b> e usa uno degli utenti qui sotto. <b>Tutti i dati sono inventati</b>: puoi provare liberamente. I pagamenti sono di prova e non viene addebitato nulla.</p>
+  <div class="access">
+    <div><small>Sito</small><b>app.workingmom.it</b></div>
+    <div><small>Password per tutti</small><b>Demo-Password-1</b></div>
+    <div><small>Codice a 6 cifre (2FA)</small><b>123456</b></div>
+  </div>
+  <p style="font-size:8.6pt;color:var(--g);margin-bottom:0">Il codice a 6 cifre viene chiesto solo a specialisti, responsabile clinico e admin, dopo la password.</p>
+
+  <table>
+    <tr><th style="width:38mm">Chi sei</th><th style="width:52mm">Email</th><th>Cosa vedi</th><th style="width:10mm">2FA</th></tr>
+    <tr><td><b>Utente nuova</b></td><td><code>nuova@test.it</code></td><td>Parte dall'inizio: sceglie «per me» o «ho un codice»</td><td>No</td></tr>
+    <tr><td><b>Utente con azienda</b></td><td><code>anna@acme.test</code></td><td>Percorso completo con sedute incluse da Acme</td><td>No</td></tr>
+    <tr><td><b>Utente privata</b></td><td><code>privato@test.it</code></td><td>Senza azienda: paga di tasca propria</td><td>No</td></tr>
+    <tr><td><b>HR – Acme</b></td><td><code>hr@acme.test</code></td><td>Area aziende con dashboard e dati</td><td>No</td></tr>
+    <tr><td><b>HR – Beta</b></td><td><code>hr@beta.test</code></td><td>Altra azienda, appena lanciata</td><td>No</td></tr>
+    <tr><td><b>Specialista</b> perinatale</td><td><code>laura@specialisti.test</code></td><td>Agenda, utenti, chat, compensi</td><td>Sì</td></tr>
+    <tr><td><b>Specialista</b> di coppia</td><td><code>marco@specialisti.test</code></td><td>Come sopra</td><td>Sì</td></tr>
+    <tr><td><b>Specialista</b> logopedista</td><td><code>giulia@specialisti.test</code></td><td>Come sopra</td><td>Sì</td></tr>
+    <tr><td><b>Specialista</b> del sonno</td><td><code>chiara@specialisti.test</code></td><td>Come sopra</td><td>Sì</td></tr>
+    <tr><td><b>Specialista</b> coach</td><td><code>paolo@specialisti.test</code></td><td>Come sopra</td><td>Sì</td></tr>
+    <tr><td><b>Candidata</b> specialista</td><td><code>candidata@specialisti.test</code></td><td>Domanda in attesa di approvazione</td><td>Sì</td></tr>
+    <tr><td><b>Responsabile clinico</b></td><td><code>clinica@workingmom.test</code></td><td>Approva specialisti, qualità e segnalazioni</td><td>Sì</td></tr>
+    <tr><td><b>Admin</b></td><td><code>admin@workingmom.test</code></td><td>Backoffice completo</td><td>Sì</td></tr>
+  </table>
+
+  <h3 style="margin-top:4mm">Codici aziendali</h3>
+  <p style="font-size:9.4pt">Si inseriscono dopo la registrazione o su <code>/join</code>. Funzionano solo con l'indirizzo dell'azienda: per Acme serve una email che finisce con <code>@acme.test</code> (es. <code>prova@acme.test</code>), per Beta <code>@beta.test</code>.</p>
+  <table>
+    <tr><th>Codice</th><th>Azienda</th><th>Risultato atteso</th></tr>
+    <tr><td><code>ACME2026</code></td><td>Acme S.p.A.</td><td>Valido: 3 sedute incluse</td></tr>
+    <tr><td><code>BETA2026</code></td><td>Beta S.r.l.</td><td>Valido: 5 sedute incluse</td></tr>
+    <tr><td><code>MONO0001</code></td><td>Acme</td><td>Valido una sola volta</td></tr>
+    <tr><td><code>SCADUTO1</code> · <code>REVOCATO</code></td><td>Acme</td><td>Rifiutati (scaduto / revocato): serve a provare l'errore</td></tr>
+  </table>
+  <div class="foot"><span>Working Mom · Guida alla prova</span><span>3</span></div>
+</section>
+
+<!-- PERCORSO UTENTE -->
+<section class="page">
+  <div class="head"><img src="../public/brand/logo-orizzontale.svg" alt=""><span>Guida alla prova</span></div>
+  <div class="kick">Per le persone</div>
+  <h2>Registrarsi e prenotare, passo dopo passo</h2>
+  <div class="two">
+    <div>
+      <h3>Provare la registrazione</h3>
+      <ol class="n">
+        <li>Premi <b>Registrati</b> e compila il modulo (nome, email, password, accettazione di Termini e Privacy).</li>
+        <li>Conferma la registrazione e accedi.</li>
+        <li>Scegli il percorso: <b>«per me»</b> oppure <b>«ho un codice»</b> (usa <code>ACME2026</code> con un indirizzo <code>@acme.test</code>).</li>
+        <li>Rispondi ai consensi e al <b>questionario di 6 schermate</b>: che percorso cerchi, momento di vita, situazioni in cui ti riconosci, preferenze.</li>
+        <li>Vedi i <b>2–3 specialisti proposti</b> per te, oppure l'elenco con i filtri.</li>
+      </ol>
+      <h3 style="margin-top:4mm">Poi prova</h3>
+      <ul class="tick">
+        <li>Prenota il <b>colloquio gratuito</b> di 20 minuti e poi una seduta; sposta o disdici.</li>
+        <li>Paga con la <b>carta di prova</b> (nessun addebito) e trova la fattura in «Fatture».</li>
+        <li>Entra nella videochiamata, scrivi in <b>Chat</b>, tieni il <b>Diario</b>, compila il <b>Check-in</b>.</li>
+        <li>Valuta lo specialista da 1 a 5.</li>
+        <li>In <b>Impostazioni</b>: consensi, esporta o cancella i tuoi dati.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="shot" style="max-height:50mm;"><img src="guida_img/utente.jpg" alt=""></div>
+      <div class="cap">Area personale di un'utente con azienda: appuntamenti e sedute incluse residue.</div>
+      <div class="shot" style="max-height:72mm;margin-top:5mm;"><img src="guida_img/specialisti.jpg" alt=""></div>
+      <div class="cap">Gli specialisti proposti in base alle risposte del questionario.</div>
+    </div>
+  </div>
+  <div class="note"><b>Prova anche questo:</b> nel questionario scrivi parole che indicano pericolo. Il sito mostra subito i numeri di emergenza e blocca la prenotazione finché il responsabile clinico non la sblocca.</div>
+  <div class="foot"><span>Working Mom · Guida alla prova</span><span>4</span></div>
+</section>
+
+<!-- SPECIALISTA E AZIENDA -->
+<section class="page">
+  <div class="head"><img src="../public/brand/logo-orizzontale.svg" alt=""><span>Guida alla prova</span></div>
+  <div class="kick">Per specialisti e aziende</div>
+  <h2>L'area dello specialista e quella dell'azienda</h2>
+  <div class="two">
+    <div>
+      <h3>Specialista <span class="pill">laura@specialisti.test</span></h3>
+      <ul class="tick" style="margin-top:2mm">
+        <li><b>Panoramica</b> con appuntamenti e compensi maturati.</li>
+        <li><b>Agenda</b>: disponibilità ricorrenti, giorni liberi, durata dei colloqui.</li>
+        <li><b>Utenti</b>: chi segue, note e chat.</li>
+        <li><b>Profilo</b>: foto e presentazione, pubblicati dopo approvazione.</li>
+        <li><b>Valutazioni</b> ricevute e <b>Segnalazioni</b> al responsabile clinico.</li>
+      </ul>
+      <p style="font-size:9.2pt;margin-top:2mm">Con <span class="pill">candidata@specialisti.test</span> vedi lo stato di una candidatura; il responsabile clinico la approva. Chiunque può candidarsi da <b>«Lavora con noi»</b>.</p>
+    </div>
+    <div class="shot" style="max-height:46mm;"><img src="guida_img/specialista.jpg" alt=""></div>
+  </div>
+
+  <h2 style="margin-top:5mm">L'azienda <span class="pill" style="vertical-align:middle">hr@acme.test</span></h2>
+  <div class="shot" style="max-height:64mm;"><img src="guida_img/hr.jpg" alt=""></div>
+  <div class="cap">Dashboard dell'azienda: indicatori aggregati e anonimi, con filtri per periodo, sede e area tematica.</div>
+  <div class="two" style="margin-top:4mm">
+    <ul class="tick">
+      <li><b>Dashboard</b>: tasso di attivazione, uso dei crediti, aree più richieste, benessere.</li>
+      <li><b>Programma e Codici</b>: sedute incluse, crea e revoca codici per i dipendenti.</li>
+      <li><b>Crediti</b>: quante sedute sono state usate.</li>
+    </ul>
+    <ul class="tick">
+      <li><b>Indagine</b> anonima per tutto il personale, con link da condividere.</li>
+      <li><b>Eventi</b>: talk e workshop prenotabili.</li>
+      <li><b>Report</b> PDF e CSV, e <b>Lancio</b> con i materiali per comunicarlo.</li>
+    </ul>
+  </div>
+  <div class="note"><b>Privacy:</b> l'azienda non vede mai chi usa il servizio né per cosa. Sotto una soglia minima di persone i numeri non vengono mostrati.</div>
+  <div class="foot"><span>Working Mom · Guida alla prova</span><span>5</span></div>
+</section>
+
+<!-- ADMIN E FINALE -->
+<section class="page">
+  <div class="head"><img src="../public/brand/logo-orizzontale.svg" alt=""><span>Guida alla prova</span></div>
+  <div class="kick">Dietro le quinte</div>
+  <h2>Backoffice e responsabile clinico</h2>
+  <div class="two">
+    <div>
+      <h3>Admin <span class="pill">admin@workingmom.test</span></h3>
+      <ul class="tick" style="margin-top:2mm">
+        <li>Panoramica con indicatori e tassi per canale e azienda.</li>
+        <li><b>Aziende</b>, <b>Utenti</b> e <b>Assistenza</b> (ticket).</li>
+        <li><b>Finanza</b>: incassi, compensi, fatture.</li>
+        <li><b>GDPR</b>: richieste di accesso e cancellazione. <b>Accessi</b>: registro di chi ha guardato cosa.</li>
+        <li><b>Regole e ruoli</b> e <b>Integrazioni</b>.</li>
+      </ul>
+      <h3 style="margin-top:4mm">Responsabile clinico <span class="pill">clinica@workingmom.test</span></h3>
+      <ul class="tick" style="margin-top:2mm">
+        <li>Approva o rifiuta le <b>candidature</b> degli specialisti.</li>
+        <li>Gestisce <b>segnalazioni</b> e sblocca gli utenti fermati dalle parole di allarme.</li>
+        <li>Indicatori di <b>qualità clinica</b>.</li>
+      </ul>
+    </div>
+    <div class="shot" style="max-height:70mm;"><img src="guida_img/admin.jpg" alt=""></div>
+  </div>
+
+  <h2 style="margin-top:6mm">Cosa è di prova</h2>
+  <p>Questa è una versione dimostrativa: persone, specialisti, aziende, chat e prezzi sono inventati. <b>Pagamenti, fatturazione elettronica, calendari e alcune notifiche sono simulati</b>: l'azione funziona ma non esce nulla dal sito. I testi legali sono provvisori. Il resto, dalla registrazione al questionario, dalla prenotazione alla dashboard aziendale, funziona come nel servizio vero.</p>
+
+  <div class="band" style="margin-top:7mm"><h3>Hai trovato qualcosa che non va, o hai un'idea?</h3>
+    <p>Scrivici: <b>1)</b> con quale utente eri, <b>2)</b> in quale pagina, <b>3)</b> cosa hai fatto, <b>4)</b> cosa ti aspettavi e cosa è successo. Se puoi, allega una schermata. Segnala anche i testi poco chiari: ci aiutano a migliorare.</p></div>
+  <div class="photos" style="grid-template-columns:repeat(4,1fr)">
+    <img src="../public/img/aree/inserimento-al-nido-e-a-scuola.jpg" alt=""><img src="../public/img/aree/carico-mentale-e-senso-di-colpa.jpg" alt=""><img src="../public/img/aree/gravidanza-e-post-partum.jpg" alt=""><img src="../public/img/aree/sonno-del-neonato-e-del-bambino.jpg" alt="">
+  </div>
+  <div style="text-align:center;margin-top:6mm"><img src="../public/brand/logo-verticale.svg" style="height:19mm" alt=""><p style="margin-top:3mm;color:var(--g)">Grazie per aver provato Working Mom · <b>app.workingmom.it</b></p></div>
+  <div class="foot"><span>Working Mom · Guida alla prova</span><span>6</span></div>
+</section>
+</body></html>
