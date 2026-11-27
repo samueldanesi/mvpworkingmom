@@ -15,7 +15,10 @@ export default async function Mailbox({ searchParams }: { searchParams: Promise<
   const to = (Array.isArray(sp.to) ? sp.to[0] : sp.to)?.trim().toLowerCase();
   if (env.isProd && !env.demoMode) notFound();
   const q = db.select().from(emailOutbox);
-  const rows = await (to ? q.where(eq(emailOutbox.toEmail, to)) : q).orderBy(desc(emailOutbox.createdAt)).limit(40);
+  const all = await (to ? q.where(eq(emailOutbox.toEmail, to)) : q).orderBy(desc(emailOutbox.createdAt)).limit(200);
+  // Con l'invio reale attivo, le email verso indirizzi veri partono dalla posta vera e qui non si mostrano
+  // (contengono link di accesso): restano visibili solo quelle verso indirizzi di prova (.test / .example).
+  const rows = (env.smtp ? all.filter((m) => /\.(test|example|invalid|localhost)$/i.test(m.toEmail)) : all).slice(0, 40);
   const linkify = (s: string) => s.split(/(https?:\/\/\S+)/g).map((p, i) => (/^https?:/.test(p) ? <a key={i} href={p}>{p}</a> : p));
   return (
     <PublicShell>
