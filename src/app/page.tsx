@@ -29,28 +29,32 @@ export default async function Home() {
       <AnnouncementBar />
 
       {/* HERO */}
-      <div className="relative overflow-hidden bg-[url('/brand/pattern/pattern-rosa.svg')] bg-[length:420px] before:absolute before:inset-0 before:bg-white/80 before:content-['']">
-      <section className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center md:py-20">
-        <div className="space-y-6">
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-night-900 sm:text-5xl">
-            Gli specialisti <span className="bg-gradient-to-r from-night-800 to-brand-500 bg-clip-text text-transparent">giusti</span> per la tua famiglia, quando ne hai bisogno
-          </h1>
-          <ul className="space-y-1.5 text-[17px] text-ink-700">
-            <li>Scegli tra <strong>psicologi, logopedisti, consulenti del sonno</strong> e altri specialisti</li>
-            <li><strong>Primo colloquio gratuito</strong> di 20 minuti</li>
-            <li><strong>Codice aziendale?</strong> Sedute incluse e report anonimi</li>
-          </ul>
-          <div className="flex flex-wrap items-center gap-5">
-            <LinkButton href={cta} className="!px-6 !py-3 !text-base">{u ? "Vai alla tua area" : "Inizia ora"}</LinkButton>
-            <Link href={cta} className="border-b-2 border-ink-300 pb-0.5 font-semibold !text-ink-900 no-underline hover:border-brand-500 hover:no-underline">Prova il colloquio gratuito</Link>
+      <section className="relative overflow-hidden bg-[#fdf3ee]">
+        <div className="mx-auto grid max-w-7xl md:grid-cols-[1.05fr_1fr]">
+          <div className="relative z-10 space-y-6 px-4 py-12 md:py-24 md:pl-8 lg:pl-12">
+            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-night-900 sm:text-5xl">
+              Gli specialisti <span className="bg-gradient-to-r from-night-800 to-brand-500 bg-clip-text text-transparent">giusti</span> per la tua famiglia, quando ne hai bisogno
+            </h1>
+            <p className="max-w-lg text-lg text-ink-700">Working Mom ti mette in contatto con psicologi, logopedisti, consulenti del sonno e altri specialisti scelti con cura, per ogni fase della genitorialità.</p>
+            <ul className="space-y-2.5 text-[17px] font-medium text-ink-800">
+              {["Scegli tra psicologi, logopedisti, consulenti del sonno e altri specialisti", "Primo colloquio gratuito di 20 minuti", "Codice aziendale? Sedute incluse e report anonimi"].map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-rose-400 text-[11px] font-bold text-white">✓</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-5 pt-1">
+              <LinkButton href={cta} className="!px-6 !py-3 !text-base">{u ? "Vai alla tua area" : "Inizia ora"}</LinkButton>
+              <Link href={cta} className="border-b-2 border-ink-300 pb-0.5 font-semibold !text-ink-900 no-underline hover:border-brand-500 hover:no-underline">Prova il colloquio gratuito</Link>
+            </div>
+          </div>
+          <div className="relative min-h-[260px] md:min-h-[520px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/home.jpg" alt="Una madre al lavoro con il suo bambino in braccio" className="absolute inset-0 h-full w-full object-cover md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]" />
           </div>
         </div>
-        <div className="flex justify-center gap-3">
-          {[0, 1, 2].map((i) => <Portrait key={i} i={i} className={`w-28 rounded-xl shadow-sm sm:w-36 ${i === 1 ? "mt-8" : ""}`} />)}
-        </div>
       </section>
-
-      </div>
 
       {/* DARK BAND */}
       <section className="bg-night-900 text-white">

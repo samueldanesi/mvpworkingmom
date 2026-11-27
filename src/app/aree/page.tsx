@@ -19,7 +19,11 @@ export default function AreePage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {AREE.map((a) => (
             <Link key={a.slug} href={`/aree/${a.slug}`} className="no-underline hover:no-underline">
-              <Card className="h-full transition hover:border-brand-300 hover:shadow-md"><h3 className="text-lg font-bold text-night-900">{a.title}</h3><p className="mt-2 text-sm font-semibold text-brand-600">Scopri di più →</p></Card>
+              <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-[0_2px_16px_rgba(28,24,48,0.06)] transition hover:border-brand-300 hover:shadow-md">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/img/aree/${a.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                <div className="flex flex-1 flex-col p-5"><h3 className="text-lg font-bold text-night-900">{a.title}</h3><p className="mt-auto pt-2 text-sm font-semibold text-brand-600">Scopri di più →</p></div>
+              </div>
             </Link>
           ))}
         </div>

@@ -24,6 +24,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
     <PublicShell>
       <article className="mx-auto max-w-2xl space-y-5">
         <Link href="/aree" className="text-sm">← Tutte le aree di supporto</Link>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/img/aree/${slug}.jpg`} alt="" className="aspect-[16/9] w-full rounded-3xl object-cover" />
         <h1 className="text-4xl font-bold">{a.title}</h1>
         {a.lead && <p className="text-xl font-semibold text-night-800">{a.lead}</p>}
         {a.body.map((p) => <p key={p.slice(0, 24)} className="leading-relaxed text-ink-700">{p}</p>)}
