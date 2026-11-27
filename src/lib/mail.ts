@@ -40,6 +40,10 @@ export const DEFAULT_TEMPLATES: Record<string, { subject: string; body: string }
     subject: "Aggiornamento sulla tua candidatura",
     body: "Ciao {{name}},\n\nlo stato della tua candidatura è ora: {{status}}.\n{{detail}}\n\nWorking Mom",
   },
+  smtp_test: {
+    subject: "Prova di invio Working Mom",
+    body: "Questa è un'email di prova inviata dalla piattaforma Working Mom il {{when}}.\n\nSe la leggi, l'invio delle email funziona.",
+  },
   new_registration: {
     subject: "Nuova registrazione: {{name}}",
     body: "Si è registrata una nuova persona sulla piattaforma.\n\nNome: {{name}}\nEmail: {{email}}\nData: {{when}}\n\nQuesto messaggio non contiene dati sulla salute né risposte al questionario.\n\nWorking Mom",

@@ -1,5 +1,5 @@
 import { desc } from "drizzle-orm";
-import { saveTemplateAction } from "@/app/actions/admin";
+import { saveTemplateAction, sendTestMailAction } from "@/app/actions/admin";
 import { Button, Card, Field, PageHeader, Sp } from "@/components/ui";
 import { db, emailOutbox, emailTemplates } from "@/db";
 import { fmtDateTime } from "@/lib/format";
@@ -18,6 +18,12 @@ export default async function Emails({ searchParams }: { searchParams: Promise<R
     <>
       <PageHeader title="Email e notifiche" />
       <Sp sp={sp} />
+      <Card className="mb-4">
+        <form action={sendTestMailAction} className="flex flex-wrap items-end gap-3">
+          <Field label="Invia un'email di prova a" hint="Serve a verificare che l'invio reale (SMTP) funzioni. Lo stato compare nel registro qui sotto."><input type="email" name="to" required placeholder="nome@esempio.it" /></Field>
+          <Button variant="secondary">Invia prova</Button>
+        </form>
+      </Card>
       <div className="space-y-4">
         {Object.entries(DEFAULT_TEMPLATES).map(([key, def]) => {
           const t = saved.get(key) ?? def;

@@ -328,6 +328,15 @@ export async function saveTemplateAction(fd: FormData) {
   done("/admin/emails", "Modello salvato.");
 }
 
+export async function sendTestMailAction(fd: FormData) {
+  const u = await requireStaff("templates.edit");
+  const to = field(fd, "to").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) fail("/admin/emails", "Indirizzo email non valido.");
+  await sendMail("smtp_test", to, { when: new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" }) });
+  await audit(u, "test_mail_sent", "email", to);
+  done("/admin/emails", `Email di prova inviata a ${to}: controlla lo stato nel registro qui sotto.`);
+}
+
 /* ── integrazioni simulate e manutenzione (C-02, B-05, D-08) ── */
 export async function syncCrmAction(fd: FormData) {
   const u = await requireStaff("companies.manage");
