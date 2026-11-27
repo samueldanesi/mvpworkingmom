@@ -1,9 +1,9 @@
-# Collaudo online su Render (dati finti). Piano Starter (sempre acceso, server a Francoforte): il database di prova si ricrea da solo ai riavvii.
+# Collaudo online su Render (dati finti). Piano gratuito per la configurazione (poi Starter da Settings > Instance Type), server a Francoforte: il database di prova si ricrea da solo ai riavvii.
 services:
   - type: web
     name: workingmom
     runtime: node
-    plan: starter
+    plan: free
     region: frankfurt
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm run render:start
