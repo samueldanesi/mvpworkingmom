@@ -1,9 +1,10 @@
-# Collaudo online su Render (dati finti). Piano gratuito: il database si ricrea da solo ai riavvii.
+# Collaudo online su Render (dati finti). Piano Starter (sempre acceso, server a Francoforte): il database di prova si ricrea da solo ai riavvii.
 services:
   - type: web
     name: workingmom
     runtime: node
-    plan: free
+    plan: starter
+    region: frankfurt
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm run render:start
     healthCheckPath: /
