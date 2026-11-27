@@ -8,6 +8,17 @@ export const env = {
   /** Modalità dimostrativa: posta simulata visibile e strumenti di collaudo attivi anche con NODE_ENV=production. */
   /** Indirizzo che riceve l'avviso a ogni nuova registrazione. */
   infoEmail: process.env.INFO_EMAIL ?? "info@workingmom.it",
+  /** Invio reale delle email via SMTP (es. casella Aruba). Se SMTP_HOST manca, le email restano solo nel registro. */
+  smtp: process.env.SMTP_HOST
+    ? {
+        host: process.env.SMTP_HOST,
+        port: int(process.env.SMTP_PORT, 465),
+        secure: (process.env.SMTP_SECURE ?? (int(process.env.SMTP_PORT, 465) === 465 ? "1" : "0")) === "1",
+        user: process.env.SMTP_USER ?? "",
+        pass: process.env.SMTP_PASS ?? "",
+        from: process.env.SMTP_FROM ?? process.env.SMTP_USER ?? "info@workingmom.it",
+      }
+    : null,
   demoMode: process.env.DEMO_MODE === "1",
   platformFeePct: int(process.env.PLATFORM_FEE_PCT, 30), // commissione sulle consulenze
   cancelNoticeHours: int(process.env.CANCEL_NOTICE_HOURS, 24), // U-11

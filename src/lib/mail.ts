@@ -64,7 +64,24 @@ export async function sendMail(key: keyof typeof DEFAULT_TEMPLATES | string, to:
   if (!tpl) throw new Error(`Modello email sconosciuto: ${key}`);
   const subject = render(tpl.subject, vars);
   const body = render(tpl.body, vars);
-  // In sviluppo le email finiscono nel registro (/dev/mailbox). In produzione: collegare un provider
-  // transazionale UE (Postmark/Brevo/Resend o Go High Level) qui sotto.
-  await db.insert(emailOutbox).values({ toEmail: to, templateKey: key, subject, body, status: env.isProd ? "queued" : "sent" });
+  // Il registro (/dev/mailbox) tiene sempre traccia. Con SMTP configurato la mail parte davvero,
+  // tranne verso indirizzi di prova (.test / .example / .invalid), che non esistono.
+  let status = env.isProd ? "queued" : "sent";
+  if (env.smtp && !/\.(test|example|invalid|localhost)$/i.test(to)) {
+    try {
+      const nodemailer = await import("nodemailer");
+      const tx = nodemailer.createTransport({
+        host: env.smtp.host,
+        port: env.smtp.port,
+        secure: env.smtp.secure,
+        auth: env.smtp.user ? { user: env.smtp.user, pass: env.smtp.pass } : undefined,
+      });
+      await tx.sendMail({ from: `Working Mom <${env.smtp.from}>`, to, subject, text: body });
+      status = "sent";
+    } catch (e) {
+      console.error("[mail] invio SMTP non riuscito:", e instanceof Error ? e.message : e);
+      status = "failed";
+    }
+  }
+  await db.insert(emailOutbox).values({ toEmail: to, templateKey: key, subject, body, status });
 }
