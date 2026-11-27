@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AnnouncementBar, PublicShell } from "@/components/Shell";
 import { LinkButton } from "@/components/ui";
-import { Portrait, PhoneMockup, StepIcon } from "@/components/Illustrations";
+import { Portrait, PhoneMockup, StepPreview } from "@/components/Illustrations";
 import { getUser } from "@/lib/auth";
 import { homeFor } from "@/lib/permissions";
 
@@ -76,23 +76,28 @@ export default async function Home() {
       </section>
 
       {/* COME FUNZIONA */}
-      <section id="come-funziona" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-3xl font-bold">Come funziona</h2>
-          <LinkButton href={cta}>Inizia ora</LinkButton>
-        </div>
-        <div className="grid gap-8 md:grid-cols-3">
-          {([
-            [1, "Racconta cosa ti serve", "Poche domande per capire di cosa hai bisogno: sonno, rientro al lavoro, carico mentale, coppia e altro."],
-            [2, "Ricevi le proposte", "In base alle tue risposte ti suggeriamo due o tre specialisti. Guardi il profilo e gli orari disponibili e scegli tu."],
-            [3, "Parla con lo specialista", "Un colloquio gratuito di venti minuti per conoscervi. Se non ti convince, puoi smettere o cambiare specialista quando vuoi, senza costi."],
-          ] as const).map(([n, t, d]) => (
-            <div key={n} className="space-y-3">
-              <StepIcon n={n} />
-              <h3 className="text-lg font-bold">{t}</h3>
-              <p className="text-ink-600">{d}</p>
-            </div>
-          ))}
+      <section id="come-funziona" className="scroll-mt-20 bg-blush-50 py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mb-14 flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-3xl font-bold">Come funziona</h2>
+            <LinkButton href={cta}>Inizia ora</LinkButton>
+          </div>
+          <div className="grid gap-x-6 gap-y-14 md:grid-cols-3">
+            {([
+              [1, "Parlaci di te", "Compila un breve questionario riservato: ci aiuterà a capire di cosa hai bisogno, tra sonno, rientro al lavoro, carico mentale, coppia e altro."],
+              [2, "Scegli il tuo specialista", "In base alle tue risposte ti proponiamo due o tre specialisti. Guardi il profilo e gli orari disponibili e scegli tu con chi sentirti più a tuo agio."],
+              [3, "Conoscetevi, e decidete insieme", "Un colloquio gratuito di venti minuti per conoscervi, senza impegno. Se non ti convince, puoi smettere o cambiare specialista quando vuoi, senza costi."],
+            ] as const).map(([n, t, d]) => (
+              <div key={n} className="relative flex flex-col rounded-3xl border border-ink-100 bg-white pt-10 shadow-[0_2px_16px_rgba(28,24,48,0.06)]">
+                <span className="absolute left-6 top-0 -translate-y-1/2 grid h-12 w-12 place-items-center rounded-full bg-brand-600 text-xl font-bold text-white ring-4 ring-blush-50">{n}</span>
+                <div className="px-6">
+                  <h3 className="text-xl font-bold text-ink-900">{t}</h3>
+                  <p className="mt-3 text-ink-600">{d}</p>
+                </div>
+                <div className="mt-auto overflow-hidden rounded-b-3xl"><StepPreview n={n} /></div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

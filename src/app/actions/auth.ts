@@ -46,6 +46,8 @@ export async function registerAction(fd: FormData) {
     await track(u.id, "registered");
     const token = await createAuthToken(u.id, "verify", 24);
     await sendMail("verify_email", mail, { name: fullName, link: `${env.appUrl}/verify?token=${token}` });
+    // Avviso interno a info@: solo nome ed email, nessun dato sanitario.
+    await sendMail("new_registration", env.infoEmail, { name: fullName, email: mail, when: new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" }) });
   }
   // Stessa risposta se l'email esiste già: nessuna enumerazione degli account.
   redirect(`/register/sent?email=${encodeURIComponent(mail)}`);

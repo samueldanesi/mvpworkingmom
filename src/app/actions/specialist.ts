@@ -51,6 +51,7 @@ export async function applyAction(fd: FormData) {
   }
   const token = await createAuthToken(u.id, "verify", 72);
   await sendMail("verify_email", email, { name, link: `${env.appUrl}/verify?token=${token}` });
+  await sendMail("new_specialist_application", env.infoEmail, { name, email, when: new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" }) });
   redirect("/register/sent?email=" + encodeURIComponent(email));
 }
 

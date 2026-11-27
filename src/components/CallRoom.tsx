@@ -45,7 +45,7 @@ export function CallRoom({ roomUrl, provider, label }: { roomUrl: string; provid
     };
   }, []);
 
-  if (joined && provider !== "mock") {
+  if (joined && provider === "whereby") {
     return <iframe title="Videochiamata" src={roomUrl} allow="camera; microphone; fullscreen; display-capture; autoplay" className="h-[70vh] w-full rounded-2xl border border-ink-100" />;
   }
   if (joined) {
@@ -53,7 +53,7 @@ export function CallRoom({ roomUrl, provider, label }: { roomUrl: string; provid
       <div className="grid h-[60vh] place-items-center rounded-2xl bg-ink-900 text-center text-white">
         <div className="space-y-2 px-6">
           <p className="text-lg font-semibold">Stanza simulata</p>
-          <p className="text-sm text-ink-300">Con un fornitore video collegato (VIDEO_PROVIDER=whereby) qui si apre la videochiamata vera. Nessuna registrazione viene effettuata.</p>
+          <p className="text-sm text-ink-300">Con un fornitore video collegato qui si apre la videochiamata vera. Nessuna registrazione viene effettuata.</p>
           <button onClick={() => setJoined(false)} className="rounded-lg bg-white/10 px-4 py-2 text-sm">Esci</button>
         </div>
       </div>
@@ -70,9 +70,15 @@ export function CallRoom({ roomUrl, provider, label }: { roomUrl: string; provid
         <div className="h-2 rounded-full bg-ink-100"><div className="h-2 rounded-full bg-teal-500 transition-all" style={{ width: `${level}%` }} /></div>
       </div>
       <p className="text-sm text-ink-600">{label}</p>
-      <button onClick={() => { stream?.getTracks().forEach((t) => t.stop()); setJoined(true); }} className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700">
-        Entra ora
-      </button>
+      {provider === "google_meet" ? (
+        <a href={roomUrl} target="_blank" rel="noopener noreferrer" onClick={() => stream?.getTracks().forEach((t) => t.stop())} className="block w-full rounded-lg bg-brand-600 px-4 py-2.5 text-center text-sm font-medium !text-white no-underline hover:bg-brand-700 hover:no-underline">
+          Entra su Google Meet
+        </a>
+      ) : (
+        <button onClick={() => { stream?.getTracks().forEach((t) => t.stop()); setJoined(true); }} className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700">
+          Entra ora
+        </button>
+      )}
     </div>
   );
 }

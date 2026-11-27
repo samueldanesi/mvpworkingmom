@@ -21,7 +21,7 @@ services:
       - key: PAYMENT_PROVIDER
         value: mock
       - key: VIDEO_PROVIDER
-        value: mock
+        value: google_meet
       - key: AUTH_SECRET
         generateValue: true
       - key: FIELD_ENCRYPTION_KEY

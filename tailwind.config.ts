@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       keyframes: { marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } } },
-      animation: { marquee: "marquee 30s linear infinite" },
+      animation: { marquee: "marquee 110s linear infinite" },
       colors: {
         brand: { 50: "#f5f2fa", 100: "#e8e2f3", 200: "#d0c4e7", 300: "#b59fd6", 400: "#9768b9", 500: "#7a5fa5", 600: "#5b4b8a", 700: "#4b3d75", 800: "#3d3260", 900: "#2f264b" },
         rose: { 50: "#fff5f8", 100: "#ffe6ee", 200: "#ffccde", 300: "#ffb3cb", 400: "#ff85ab", 500: "#f5679a" },

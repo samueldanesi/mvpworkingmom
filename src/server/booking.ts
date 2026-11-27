@@ -495,6 +495,7 @@ export async function announceBooked(apptId: string) {
     specialist: spec.fullName ?? "",
     when: fmtDateTime(a.startsAt, user.timezone),
     link: `${env.appUrl}/app/appointments/${a.id}`,
+    join: (await meetLine(a.id)),
   });
   await notify(user.id, `Confermato: ${kind} con ${spec.fullName} il ${fmtDateTime(a.startsAt, user.timezone)}.`, `/app/appointments/${a.id}`);
   await notify(spec.id, `Nuova prenotazione: ${kind} il ${fmtDateTime(a.startsAt, spec.timezone)}.`, "/specialist/agenda");
@@ -541,3 +542,9 @@ async function remind(key: "reminder_24h" | "reminder_1h", a: typeof appointment
 }
 
 export { creditBalance, expireHolds };
+
+/** Riga "Videochiamata: ..." per le email: il link Google Meet se c'è, altrimenti niente (si entra dalla pagina dell'appuntamento). */
+async function meetLine(apptId: string): Promise<string> {
+  const [a] = await db.select().from(appointments).where(eq(appointments.id, apptId)).limit(1);
+  return a?.videoProvider === "google_meet" && a.videoRoomUrl ? `Videochiamata (Google Meet): ${a.videoRoomUrl}\n` : "";
+}

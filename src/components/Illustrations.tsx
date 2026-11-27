@@ -58,3 +58,50 @@ export function PhoneMockup({ className, couple }: { className?: string; couple?
     </div>
   );
 }
+
+/** Anteprime nelle card dei tre passi (segnaposto: le immagini definitive si inseriscono al loro posto). */
+export function StepPreview({ n }: { n: 1 | 2 | 3 }) {
+  if (n === 1) {
+    return (
+      <div className="mx-auto mt-5 w-[88%] rounded-t-2xl border border-b-0 border-ink-100 bg-white p-4 shadow-sm">
+        <div className="mb-3 h-1 w-1/3 rounded-full bg-brand-500" />
+        <p className="mb-3 text-sm font-semibold text-ink-900">In che momento sei?</p>
+        {[["Ho un neonato (0-12 mesi)", true], ["Ho un bambino da 1 a 3 anni", false], ["Sto aspettando un bambino", false]].map(([t, on]) => (
+          <div key={String(t)} className={`mb-2 flex items-center gap-2 rounded-lg border px-2.5 py-2 text-xs ${on ? "border-brand-400 bg-brand-50 text-brand-900" : "border-ink-100 text-ink-600"}`}>
+            <span className={`grid h-4 w-4 place-items-center rounded-full border ${on ? "border-brand-600 bg-brand-600 text-[9px] text-white" : "border-ink-300"}`}>{on ? "✓" : ""}</span>
+            {t}
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (n === 2) {
+    return (
+      <div className="mx-auto mt-5 w-[88%] rounded-t-[28px] border-[5px] border-b-0 border-night-900 bg-white px-3 pt-3 shadow-sm">
+        <div className="mx-auto mb-2 h-3 w-16 rounded-full bg-night-900" />
+        <p className="text-center text-[10px] font-semibold uppercase tracking-wide text-ink-500">I tuoi specialisti</p>
+        <div className="mt-2 flex items-center gap-2.5 rounded-xl bg-blush-100 p-2">
+          <Portrait i={1} className="h-14 w-12 rounded-lg" />
+          <div>
+            <p className="text-xs font-semibold text-ink-900">Laura Bianchi</p>
+            <p className="text-[10px] text-ink-500">Psicologa perinatale</p>
+            <p className="mt-0.5 text-[10px] text-teal-700">✓ Adatta a quello che stai vivendo</p>
+          </div>
+        </div>
+        <div className="mt-2 flex items-center gap-2.5 rounded-xl border border-ink-100 p-2">
+          <Portrait i={0} className="h-10 w-9 rounded-lg" />
+          <div><p className="text-xs font-semibold text-ink-900">Chiara Neri</p><p className="text-[10px] text-ink-500">Consulente del sonno</p></div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="relative mx-auto mt-5 h-[190px] w-[88%] overflow-hidden rounded-t-2xl bg-gradient-to-br from-rose-100 to-brand-100">
+      <Portrait i={1} className="absolute bottom-0 left-4 h-44 w-36 rounded-t-2xl" />
+      <div className="absolute right-3 top-3 w-24 overflow-hidden rounded-xl border-2 border-white shadow">
+        <Portrait i={2} className="h-28 w-24" />
+      </div>
+      <div className="absolute bottom-3 right-3 rounded-full bg-night-900/90 px-3 py-1 text-[10px] font-semibold text-white">Colloquio gratuito · 20 min</div>
+    </div>
+  );
+}

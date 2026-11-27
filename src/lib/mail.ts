@@ -14,7 +14,7 @@ export const DEFAULT_TEMPLATES: Record<string, { subject: string; body: string }
   },
   appointment_confirmed: {
     subject: "Appuntamento confermato: {{when}}",
-    body: "Ciao {{name}},\n\nil tuo {{kind}} con {{specialist}} è confermato per {{when}}.\nGestisci o sposta l'appuntamento: {{link}}\n\nPuoi aggiungerlo al calendario con il file .ics scaricabile dalla pagina.\n\nWorking Mom",
+    body: "Ciao {{name}},\n\nil tuo {{kind}} con {{specialist}} è confermato per {{when}}.\nGestisci o sposta l'appuntamento: {{link}}\n{{join}}\nPuoi aggiungerlo al calendario con il file .ics scaricabile dalla pagina.\n\nWorking Mom",
   },
   reminder_24h: {
     subject: "Promemoria: appuntamento domani alle {{time}}",
@@ -39,6 +39,14 @@ export const DEFAULT_TEMPLATES: Record<string, { subject: string; body: string }
   specialist_status: {
     subject: "Aggiornamento sulla tua candidatura",
     body: "Ciao {{name}},\n\nlo stato della tua candidatura è ora: {{status}}.\n{{detail}}\n\nWorking Mom",
+  },
+  new_registration: {
+    subject: "Nuova registrazione: {{name}}",
+    body: "Si è registrata una nuova persona sulla piattaforma.\n\nNome: {{name}}\nEmail: {{email}}\nData: {{when}}\n\nQuesto messaggio non contiene dati sulla salute né risposte al questionario.\n\nWorking Mom",
+  },
+  new_specialist_application: {
+    subject: "Nuova candidatura specialista: {{name}}",
+    body: "È arrivata una nuova candidatura da specialista.\n\nNome: {{name}}\nEmail: {{email}}\nData: {{when}}\n\nLa valuta il responsabile clinico dalla console.\n\nWorking Mom",
   },
   hr_invite: {
     subject: "Accesso alla console HR di Working Mom",
