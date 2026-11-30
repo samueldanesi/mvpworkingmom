@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Working Mom – Documento tecnico</title>
+<style>
+@page{size:A4;margin:18mm 16mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1f2430;margin:0}
+h1{font-size:22pt;margin:0 0 4px;color:#3c2f66}
+h2{font-size:14pt;color:#3c2f66;border-bottom:2px solid #e5def5;padding-bottom:3px;margin:22px 0 8px;break-after:avoid}
+h3{font-size:11pt;margin:14px 0 4px;color:#2d2350;break-after:avoid}
+p{margin:4px 0}
+.sub{color:#5b6070;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:9.5pt;break-inside:auto}
+th,td{border:1px solid #d9d5e6;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#f1edfa}
+tr{break-inside:avoid}
+code{font:9pt Menlo,Consolas,monospace;background:#f4f2fa;padding:1px 4px;border-radius:3px}
+ul{margin:4px 0 4px 18px;padding:0}
+li{margin:2px 0}
+.meta{font-size:9pt;color:#5b6070}
+</style></head><body>
+
+<h1>Working Mom – Documento tecnico</h1>
+<p class="sub">Piattaforma web MVP · versione del codice: repository <code>samueldanesi/mvpworkingmom</code>, ramo <code>main</code> · documento del 30/11/2026</p>
+
+<h2>1. Ambito</h2>
+<p>Applicazione web per la prenotazione di consulenze con professionisti della genitorialità, con tre aree: utenti (privati e dipendenti di aziende con codice), professionisti (specialisti) e aziende (console HR); più un'area di amministrazione e responsabilità clinica. Tutti i dati presenti nell'ambiente di collaudo sono fittizi. Pagamenti, videochiamata e invio email dispongono di adattatori con modalità simulata e modalità reale selezionabili da variabili d'ambiente.</p>
+
+<h2>2. Stack tecnologico</h2>
+<table>
+<tr><th>Livello</th><th>Tecnologia</th></tr>
+<tr><td>Framework</td><td>Next.js 15.5 (App Router, Server Actions, Route Handlers), React 19, TypeScript 5.9</td></tr>
+<tr><td>Stile</td><td>Tailwind CSS 3.4, font Figtree (next/font)</td></tr>
+<tr><td>Database</td><td>SQLite (file) tramite <code>@libsql/client</code> e Drizzle ORM 0.45; migrazioni SQL in <code>drizzle/</code></td></tr>
+<tr><td>Autenticazione</td><td>bcryptjs (costo 12), sessioni JWT firmate (<code>jose</code>), TOTP RFC 6238 implementato internamente</td></tr>
+<tr><td>Cifratura</td><td>AES-256-GCM (<code>node:crypto</code>) a livello di campo e di file</td></tr>
+<tr><td>Email</td><td>nodemailer (SMTP)</td></tr>
+<tr><td>Documenti</td><td>pdfkit (fatture, report), qrcode</td></tr>
+<tr><td>Date</td><td>luxon (fuso Europe/Rome)</td></tr>
+<tr><td>Validazione</td><td>zod 4</td></tr>
+<tr><td>Test</td><td>vitest 5, script di smoke test su HTTP</td></tr>
+<tr><td>Hosting</td><td>Render (Web Service, Node 22.16.0, piano Starter, regione Francoforte), dominio <code>app.workingmom.it</code></td></tr>
+</table>
+<p class="meta">Dimensione indicativa: 82 pagine (<code>page.tsx</code>), circa 12.500 righe di TypeScript in <code>src/</code>, 45 tabelle.</p>
+
+<h2>3. Struttura del repository</h2>
+<table>
+<tr><th>Percorso</th><th>Contenuto</th></tr>
+<tr><td><code>src/app/</code></td><td>Pagine e route handler (App Router)</td></tr>
+<tr><td><code>src/app/actions/</code></td><td>Server Actions (<code>auth</code>, <code>admin</code>, <code>specialist</code>, <code>gate</code>, ecc.)</td></tr>
+<tr><td><code>src/app/api/</code></td><td>Route handler: export account, ICS appuntamenti, allegati, fatture PDF, report PDF/CSV, estratto specialista, documenti e foto specialisti, cron promemoria, webhook Stripe</td></tr>
+<tr><td><code>src/components/</code></td><td>Componenti UI (Shell, HrNav, CallRoom, SlotPicker, ChatView, GateScreen, Illustrations, …)</td></tr>
+<tr><td><code>src/lib/</code></td><td>Logica condivisa: auth, crypto, env, mail, matching, kpi-core, permissions, slots, pdf, storage, video, payments, gate, legal</td></tr>
+<tr><td><code>src/server/</code></td><td>Logica applicativa con accesso al DB: booking, billing, chat, codes, gdpr, kpi, surveys, maintenance, notify, onboarding, ratings</td></tr>
+<tr><td><code>src/db/</code></td><td><code>schema.ts</code>, <code>index.ts</code> (client e migrazioni), <code>setup.ts</code>, <code>seed.ts</code></td></tr>
+<tr><td><code>drizzle/</code></td><td>Migrazioni <code>0000_init</code> … <code>0004_gate_codes</code></td></tr>
+<tr><td><code>scripts/</code></td><td><code>smoke.ts</code>, <code>local.ts</code>, <code>totp.ts</code></td></tr>
+<tr><td><code>public/</code></td><td>Immagini (home, aree), logo, <code>sw.js</code>, <code>offline.html</code>, manifest PWA</td></tr>
+<tr><td><code>render.yaml</code></td><td>Blueprint di deploy</td></tr>
+</table>
+
+<h2>4. Modello dati</h2>
+<p>Schema definito in <code>src/db/schema.ts</code>. Identificatori testuali (UUID), timestamp in millisecondi. Principali tabelle:</p>
+<table>
+<tr><th>Gruppo</th><th>Tabelle</th></tr>
+<tr><td>Utenti e accesso</td><td><code>users</code> (ruolo, email, hash password, segreto TOTP cifrato, tentativi falliti, blocco, attributi auto-dichiarati), <code>auth_tokens</code>, <code>consents</code>, <code>family_invites</code></td></tr>
+<tr><td>Aziende</td><td><code>companies</code>, <code>access_codes</code> (codici aziendali), <code>company_invoices</code>, <code>company_surveys</code>, <code>training_events</code>, <code>event_bookings</code></td></tr>
+<tr><td>Specialisti</td><td><code>specialist_profiles</code> (modifiche in <code>pending_changes</code> soggette ad approvazione), <code>specialist_documents</code>, <code>availability_rules</code>, <code>availability_exceptions</code>, <code>payouts</code></td></tr>
+<tr><td>Prenotazioni e pagamenti</td><td><code>appointments</code>, <code>payments</code>, <code>invoices</code>, <code>credit_ledger</code>, <code>ratings</code>, <code>counters</code></td></tr>
+<tr><td>Comunicazione</td><td><code>threads</code>, <code>messages</code>, <code>attachments</code>, <code>notifications</code>, <code>email_outbox</code>, <code>email_templates</code>, <code>tickets</code>, <code>ticket_messages</code></td></tr>
+<tr><td>Clinica e sicurezza</td><td><code>intake_profiles</code>, <code>session_notes</code> (cifrate), <code>clinical_reports</code> (cifrati), <code>safety_events</code>, <code>diary_entries</code>, <code>care_relationships</code></td></tr>
+<tr><td>Indicatori aziendali</td><td><code>subjects</code>, <code>pseudonym_map</code>, <code>events</code>, <code>responses</code>, <code>reports</code></td></tr>
+<tr><td>Amministrazione</td><td><code>audit_log</code>, <code>gdpr_requests</code>, <code>settings</code>, <code>integration_log</code>, <code>gate_codes</code></td></tr>
+</table>
+<p>Il client SQLite usa <code>PRAGMA busy_timeout = 5000</code> e <code>journal_mode = WAL</code>. Le migrazioni vengono applicate all'avvio da <code>runMigrations()</code> (<code>src/db/setup.ts</code>).</p>
+
+<h2>5. Ruoli e permessi</h2>
+<p>Ruoli: <code>user</code>, <code>specialist</code>, <code>hr</code>, <code>clinical_lead</code>, <code>admin</code>. Home per ruolo: <code>/app</code>, <code>/specialist</code>, <code>/hr</code>, <code>/admin</code>.</p>
+<p>Permessi granulari definiti in <code>src/lib/permissions.ts</code> e verificati con <code>requireStaff()</code>:</p>
+<table>
+<tr><th>Permesso</th><th>Descrizione</th></tr>
+<tr><td>companies.manage</td><td>Aziende, contratti, regole di copertura</td></tr>
+<tr><td>codes.manage</td><td>Creare e revocare codici aziendali</td></tr>
+<tr><td>users.view</td><td>Anagrafiche utenti (accesso tracciato con motivazione)</td></tr>
+<tr><td>finance.view / payouts.run</td><td>Incassi e commissioni / pagamenti agli specialisti</td></tr>
+<tr><td>tickets.handle</td><td>Assistenza, rimborsi, contestazioni</td></tr>
+<tr><td>specialists.review</td><td>Valutazione candidature e profili</td></tr>
+<tr><td>clinical.reports / safety.clear</td><td>Segnalazioni cliniche / sblocco dopo controllo di sicurezza</td></tr>
+<tr><td>audit.view</td><td>Registro accessi</td></tr>
+<tr><td>gdpr.handle</td><td>Richieste GDPR</td></tr>
+<tr><td>templates.edit</td><td>Modelli email e registro invii</td></tr>
+<tr><td>staff.manage</td><td>Assegnazione ruoli, integrazioni, regole</td></tr>
+</table>
+<p>Assegnazione: <code>admin</code> ha tutti i permessi tranne <code>clinical.reports</code>, <code>safety.clear</code>, <code>specialists.review</code>; <code>clinical_lead</code> ha <code>specialists.review</code>, <code>clinical.reports</code>, <code>safety.clear</code>, <code>audit.view</code>, <code>tickets.handle</code>. Chat e note di seduta non sono leggibili da admin e responsabile clinico.</p>
+
+<h2>6. Autenticazione e sessioni</h2>
+<ul>
+<li>Registrazione con email e password (validazione in <code>validatePassword</code>), verifica email tramite token (<code>auth_tokens</code>, scadenza 72 h per la verifica).</li>
+<li>Login: confronto bcrypt; dopo 5 tentativi falliti l'account è bloccato per 15 minuti (<code>failedLogins</code>, <code>lockedUntil</code>).</li>
+<li>Sessione: cookie <code>wm_session</code> con JWT HS256 firmato con <code>AUTH_SECRET</code>, durata 8 ore, flag <code>httpOnly</code>; flag <code>Secure</code> attivo quando <code>APP_URL</code> è HTTPS.</li>
+<li>Secondo fattore TOTP (HMAC-SHA1, 6 cifre, passo 30 s) obbligatorio per <code>specialist</code>, <code>clinical_lead</code>, <code>admin</code>. Segreto salvato cifrato (<code>totp_secret_enc</code>). Con <code>DEMO_2FA_CODE</code> impostato, quel codice è accettato per tutti gli utenti.</li>
+<li>Reimpostazione password tramite token via email.</li>
+<li>Accesso a pagine di staff tracciato in <code>audit_log</code> (attore, ruolo, azione, soggetto, motivo, IP).</li>
+</ul>
+
+<h2>7. Protezione dei dati</h2>
+<ul>
+<li>Cifratura a livello di campo con AES-256-GCM, chiave a 32 byte in base64 da <code>FIELD_ENCRYPTION_KEY</code>, formato <code>v1:&lt;base64(iv|tag|ciphertext)&gt;</code>. Campi cifrati: note di seduta, segnalazioni cliniche, segreti TOTP e altri contenuti sensibili.</li>
+<li>Allegati e documenti degli specialisti: cifrati con la stessa chiave e scritti in <code>STORAGE_DIR</code> (default <code>./storage</code>) con nome UUID. Limiti: 5 MB per file; tipi ammessi PDF, PNG, JPEG, WebP, testo.</li>
+<li>Intestazioni HTTP globali: <code>X-Frame-Options: SAMEORIGIN</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>Permissions-Policy: camera=(self), microphone=(self), geolocation=()</code>.</li>
+<li>Indicatori aziendali: soglia minima di aggregazione K = 10 (<code>K_MIN</code>) con soppressione delle celle sotto soglia; le risposte sono associate a pseudonimi.</li>
+<li>Conservazione: periodi configurabili (email 365 gg, notifiche 180 gg, log 365 gg, dati clinici 3650 gg) applicati da <code>runRetention()</code>.</li>
+<li>Export dei dati dell'utente: <code>/api/account/export</code>. Richieste GDPR gestite in <code>gdpr_requests</code>.</li>
+<li>Backup del database: funzioni <code>createBackup</code>, <code>listBackups</code>, <code>verifyBackup</code> (cartella <code>data/backups</code>).</li>
+</ul>
+
+<h2>8. Funzionalità e route</h2>
+<h3>8.1 Pubbliche</h3>
+<p><code>/</code> (home), <code>/aree</code> e <code>/aree/[slug]</code> (9 aree di supporto con tre professionisti dimostrativi ciascuna), <code>/aziende</code>, <code>/faq</code>, <code>/privacy</code>, <code>/terms</code>, <code>/cookie</code>, <code>/emergency</code>, <code>/register</code>, <code>/login</code>, <code>/forgot</code>, <code>/reset</code>, <code>/verify</code>, <code>/join</code> (codice aziendale), <code>/specialists/apply</code> (candidatura), <code>/survey/[token]</code> (indagine anonima).</p>
+<h3>8.2 Utente (<code>/app</code>, <code>/onboarding</code>)</h3>
+<p>Onboarding con consensi e questionario; matching specialisti (<code>src/lib/matching.ts</code>, punteggio per specialità, lingua, genere, fascia d'età, disponibilità); scheda specialista; prenotazione con selezione slot e blocco temporaneo di 15 minuti in attesa di pagamento; pagamento; appuntamenti (annullamento/spostamento con preavviso <code>CANCEL_NOTICE_HOURS</code> = 24); chat con allegati; diario; check-in; fatture PDF; impostazioni; assistenza; notifiche; sala video <code>/call/[id]</code>.</p>
+<h3>8.3 Specialista (<code>/specialist</code>)</h3>
+<p>Accettazione elettronica di contratto, codice di condotta e informativa; profilo (modifiche con approvazione, foto, documenti); agenda (regole settimanali, giorni liberi); clienti; chat; esiti di seduta; note cifrate; segnalazioni al responsabile clinico; compensi ed estratto (<code>/api/specialist/statement</code>); valutazioni; assistenza.</p>
+<h3>8.4 Aziende (<code>/hr</code>)</h3>
+<p>Dashboard con indicatori aggregati e filtri; programma; codici di accesso aziendali (creazione, revoca; esempi: <code>ACME2026</code>, <code>BETA2026</code>); crediti; report (PDF e CSV); checklist di lancio; survey (A, C, E in <code>src/lib/survey-library.ts</code>, strumento e versione registrati per risposta); eventi formativi con prenotazione.</p>
+<h3>8.5 Amministrazione (<code>/admin</code>)</h3>
+<p>Panoramica; aziende; utenti; specialisti (revisione candidature); assistenza; finanza; qualità clinica; GDPR; registro accessi; email (modelli, registro invii, invio di prova); codici accesso al collaudo; integrazioni (sincronizzazione CRM simulata, pagamenti specialisti); regole e ruoli.</p>
+<h3>8.6 PWA</h3>
+<p>Manifest <code>/manifest.webmanifest</code> e service worker minimale (<code>public/sw.js</code>): pagina <code>/offline.html</code> per le navigazioni senza rete.</p>
+
+<h2>9. Adattatori di integrazione</h2>
+<table>
+<tr><th>Ambito</th><th>Modalità</th><th>Selezione</th><th>Stato di verifica</th></tr>
+<tr><td>Pagamenti (<code>src/lib/payments</code>)</td><td><code>mock</code>: pagina <code>/app/pay</code> con esito simulato. <code>stripe</code>: Stripe Checkout via API REST, Connect con commissione di piattaforma, webhook <code>/api/webhooks/stripe</code></td><td><code>PAYMENT_PROVIDER</code> + <code>STRIPE_SECRET_KEY</code></td><td>Modalità <code>mock</code> in uso. Modalità <code>stripe</code> non provata con chiavi reali.</td></tr>
+<tr><td>Video (<code>src/lib/video</code>)</td><td><code>mock</code>: stanza interna. <code>whereby</code>: API Whereby, stanza bloccata, senza registrazione. <code>google_meet</code>: evento Google Calendar con <code>conferenceData</code>, autenticazione con account di servizio e delega di dominio (JWT)</td><td><code>VIDEO_PROVIDER</code> + variabili Google/Whereby</td><td><code>whereby</code> e <code>google_meet</code> non provati con credenziali reali. Senza le variabili richieste si usa la stanza interna.</td></tr>
+<tr><td>Email (<code>src/lib/mail.ts</code>)</td><td>Registro in <code>email_outbox</code> sempre attivo; invio SMTP con nodemailer se <code>SMTP_HOST</code> è impostato</td><td>variabili <code>SMTP_*</code></td><td>Stati registrati: <code>sent</code>, <code>failed</code>, <code>queued</code> (SMTP non configurato in produzione).</td></tr>
+<tr><td>CRM</td><td>Sincronizzazione simulata (<code>src/lib/integrations.ts</code>)</td><td>—</td><td>Simulata.</td></tr>
+</table>
+<p>Commissione di piattaforma: <code>PLATFORM_FEE_PCT</code> (default 30). Durata colloquio introduttivo: 20 minuti (<code>introMinutes</code>).</p>
+
+<h2>10. Email</h2>
+<p>Modelli in <code>DEFAULT_TEMPLATES</code> (modificabili da admin, salvati in <code>email_templates</code>; segnaposto <code>{{name}}</code>, <code>{{link}}</code>, <code>{{when}}</code>, ecc.). Modelli presenti, tra gli altri: <code>verify_email</code>, <code>smtp_test</code>, <code>new_registration</code>, <code>new_specialist_application</code>, <code>gate_access</code>, <code>hr_invite</code>, esiti candidatura.</p>
+<ul>
+<li>Avvisi interni a <code>INFO_EMAIL</code> (default <code>info@workingmom.it</code>): nuova registrazione, nuova candidatura specialista, accesso con codice di collaudo.</li>
+<li>Con SMTP attivo, i destinatari con dominio <code>.test</code>, <code>.example</code>, <code>.invalid</code>, <code>.localhost</code> non vengono inviati (solo registro).</li>
+<li>Configurazione SMTP: <code>SMTP_HOST</code>, <code>SMTP_PORT</code> (default 465), <code>SMTP_USER</code>, <code>SMTP_PASS</code>, <code>SMTP_FROM</code>, <code>SMTP_SECURE</code> (default attivo se porta 465).</li>
+<li>La pagina <code>/dev/mailbox</code> mostra il registro; con SMTP attivo mostra solo i messaggi verso indirizzi di prova.</li>
+</ul>
+
+<h2>11. Accesso riservato al collaudo</h2>
+<ul>
+<li>Attivazione: <code>ACCESS_GATE=1</code>. Il root layout (<code>src/app/layout.tsx</code>) chiama <code>hasGateAccess()</code> e, in assenza di un cookie valido, mostra <code>GateScreen</code> al posto del sito. Gli endpoint <code>/api/*</code> non passano dal layout.</li>
+<li>Cookie <code>wm_gate</code>: <code>&lt;idCodice&gt;.&lt;HMAC-SHA256&gt;</code> firmato con <code>AUTH_SECRET</code>, <code>httpOnly</code>, <code>sameSite=lax</code>, durata 60 giorni. Il codice viene riletto dal DB a ogni richiesta: la revoca ha effetto immediato.</li>
+<li>Codice master: variabile <code>ACCESS_MASTER_CODE</code>; accesso senza consumo di utilizzi e senza revoca da interfaccia.</li>
+<li>Codici individuali: tabella <code>gate_codes</code> (<code>code</code> univoco nel formato <code>XXXX-XXXX</code> con alfabeto privo di caratteri ambigui, <code>label</code>, <code>max_uses</code>, <code>uses</code>, <code>revoked</code>, <code>last_used_at</code>). Generazione con <code>crypto.randomInt</code>. Un utilizzo viene consumato al primo ingresso da un dispositivo; chi possiede già il cookie dello stesso codice non consuma altri utilizzi; a <code>uses ≥ max_uses</code> il codice è rifiutato.</li>
+<li>Gestione: <code>/admin/access</code> (permesso <code>staff.manage</code>): creazione di 1–50 codici per volta con <code>max_uses</code> 1–100, revoca, riattivazione, azzeramento utilizzi, eliminazione. Operazioni registrate in <code>audit_log</code>.</li>
+<li>Errori mostrati tramite cookie temporaneo <code>wm_gate_err</code> (30 s).</li>
+</ul>
+
+<h2>12. Attività pianificate</h2>
+<p>Endpoint <code>GET /api/cron/reminders</code>, protetto da <code>Authorization: Bearer &lt;CRON_SECRET&gt;</code> (confronto a tempo costante). Esegue: rilascio dei blocchi slot scaduti (<code>expireHolds</code>), promemoria a 24 h e 1 h (<code>sendReminders</code>), scadenza crediti (<code>expireCredits</code>), applicazione dei periodi di conservazione (<code>runRetention</code>). L'endpoint richiede un chiamante esterno; <code>render.yaml</code> non definisce un job pianificato.</p>
+
+<h2>13. Distribuzione</h2>
+<h3>13.1 Render (<code>render.yaml</code>)</h3>
+<table>
+<tr><th>Voce</th><th>Valore</th></tr>
+<tr><td>Servizio</td><td>web, nome <code>workingmom</code>, runtime node, piano <code>starter</code>, regione <code>frankfurt</code></td></tr>
+<tr><td>Build</td><td><code>npm install --include=dev &amp;&amp; npm run build</code></td></tr>
+<tr><td>Avvio</td><td><code>npm run render:start</code></td></tr>
+<tr><td>Health check</td><td><code>/</code></td></tr>
+<tr><td>Disco</td><td>nome <code>data</code>, 1 GB, montato in <code>/opt/render/project/src/data</code></td></tr>
+</table>
+<p>Script <code>render:start</code>: crea <code>data/</code>; esegue le migrazioni (<code>setup.ts</code>); se manca <code>data/.seeded-v2</code> azzera il DB, esegue il seed e crea il file marcatore; avvia <code>next start -p $PORT</code>. Il marcatore e il database risiedono sul disco montato e persistono tra deploy e riavvii. La cartella <code>storage/</code> (allegati cifrati) non è sul disco montato.</p>
+<h3>13.2 Variabili d'ambiente</h3>
+<table>
+<tr><th>Variabile</th><th>Funzione</th></tr>
+<tr><td><code>DATABASE_URL</code></td><td>Percorso SQLite (<code>file:./data/wm.db</code>)</td></tr>
+<tr><td><code>APP_URL</code></td><td>URL pubblico (link nelle email, cookie Secure)</td></tr>
+<tr><td><code>AUTH_SECRET</code></td><td>Firma sessioni, cookie accesso, HMAC (generata da Render)</td></tr>
+<tr><td><code>FIELD_ENCRYPTION_KEY</code></td><td>Chiave AES-256 in base64 (generata da Render)</td></tr>
+<tr><td><code>CRON_SECRET</code></td><td>Token dell'endpoint cron (generato da Render)</td></tr>
+<tr><td><code>DEMO_MODE</code>, <code>DEMO_2FA_CODE</code></td><td>Strumenti di collaudo, codice 2FA universale</td></tr>
+<tr><td><code>PAYMENT_PROVIDER</code>, <code>STRIPE_SECRET_KEY</code></td><td>Pagamenti</td></tr>
+<tr><td><code>VIDEO_PROVIDER</code>, <code>WHEREBY_API_KEY</code>, <code>GOOGLE_SERVICE_ACCOUNT_JSON</code>, <code>GOOGLE_IMPERSONATE</code>, <code>GOOGLE_CALENDAR_ID</code></td><td>Videochiamata</td></tr>
+<tr><td><code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>, <code>SMTP_FROM</code>, <code>SMTP_SECURE</code>, <code>INFO_EMAIL</code></td><td>Posta in uscita e avvisi interni</td></tr>
+<tr><td><code>ACCESS_GATE</code>, <code>ACCESS_MASTER_CODE</code></td><td>Accesso riservato al collaudo</td></tr>
+<tr><td><code>PLATFORM_FEE_PCT</code>, <code>CANCEL_NOTICE_HOURS</code>, <code>K_MIN</code></td><td>Commissione (30), preavviso in ore (24), soglia aggregazione (10)</td></tr>
+<tr><td><code>STORAGE_DIR</code></td><td>Cartella degli allegati cifrati</td></tr>
+</table>
+<h3>13.3 DNS</h3>
+<p>Il sottodominio <code>app.workingmom.it</code> è un record CNAME verso il servizio Render; il certificato TLS è gestito da Render.</p>
+
+<h2>14. Sviluppo, test e verifica</h2>
+<table>
+<tr><th>Comando</th><th>Funzione</th></tr>
+<tr><td><code>npm run dev</code></td><td>Server di sviluppo su porta 3000</td></tr>
+<tr><td><code>npm run db:setup</code> / <code>db:seed</code> / <code>db:reset</code></td><td>Migrazioni, dati dimostrativi, ricreazione completa</td></tr>
+<tr><td><code>npm test</code></td><td>Test unitari (<code>src/lib</code>): 24 test</td></tr>
+<tr><td><code>npm run test:flows</code></td><td>Test dei flussi applicativi su DB di test (<code>data/test.db</code>): 36 test</td></tr>
+<tr><td><code>npm run smoke</code></td><td>Richiede server su <code>localhost:3000</code>; apre 82 pagine con i ruoli demo (cookie di sessione firmato) e segnala risposte 5xx/404</td></tr>
+<tr><td><code>npx tsc --noEmit</code></td><td>Controllo dei tipi</td></tr>
+<tr><td><code>npm run totp</code></td><td>Generazione di codici TOTP per prove</td></tr>
+</table>
+<p>Ultimo esito registrato: 24/24 test unitari, 36/36 test di flusso, smoke test 82 pagine senza problemi, controllo dei tipi senza errori.</p>
+
+<h2>15. Dati dimostrativi</h2>
+<p>Il seed (<code>src/db/seed.ts</code>) crea utenti, aziende, specialisti, appuntamenti, chat, fatture e survey fittizi. Account demo (password comune, 2FA <code>DEMO_2FA_CODE</code> per i ruoli che lo richiedono): utenti <code>nuova@test.it</code>, <code>anna@acme.test</code>, <code>privato@test.it</code>; HR <code>hr@acme.test</code>, <code>hr@beta.test</code>; specialisti <code>laura@</code>, <code>marco@</code>, <code>giulia@</code>, <code>chiara@</code>, <code>paolo@</code>, <code>candidata@specialisti.test</code>; responsabile clinico <code>clinica@workingmom.test</code>; admin <code>admin@workingmom.test</code>. Codici aziendali demo: <code>ACME2026</code> (3 sessioni), <code>BETA2026</code> (5), <code>MONO0001</code>, <code>SCADUTO1</code>, <code>REVOCATO</code>.</p>
+
+<h2>16. Stato delle componenti</h2>
+<table>
+<tr><th>Componente</th><th>Stato</th></tr>
+<tr><td>Applicazione web, database, autenticazione, 2FA, ruoli, cifratura</td><td>Implementate e coperte da test automatici</td></tr>
+<tr><td>Pagamenti</td><td>Simulati (<code>mock</code>); integrazione Stripe scritta, non provata con chiavi reali</td></tr>
+<tr><td>Videochiamata</td><td>Stanza interna simulata; Whereby e Google Meet scritti, non provati con credenziali reali</td></tr>
+<tr><td>Email</td><td>Registro e invio SMTP implementati; l'invio reale dipende dalle variabili <code>SMTP_*</code> nell'ambiente</td></tr>
+<tr><td>Database</td><td>SQLite su disco persistente Render (1 GB)</td></tr>
+<tr><td>Allegati cifrati</td><td>File in <code>storage/</code>, fuori dal disco persistente</td></tr>
+<tr><td>Job pianificati</td><td>Endpoint presente; nessuno scheduler configurato in <code>render.yaml</code></td></tr>
+<tr><td>CRM</td><td>Simulato</td></tr>
+<tr><td>Dati</td><td>Interamente fittizi; 2FA universale attivo tramite <code>DEMO_2FA_CODE</code></td></tr>
+</table>
+
+</body></html>
