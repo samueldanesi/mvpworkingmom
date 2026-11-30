@@ -44,6 +44,10 @@ export const DEFAULT_TEMPLATES: Record<string, { subject: string; body: string }
     subject: "Prova di invio Working Mom",
     body: "Questa è un'email di prova inviata dalla piattaforma Working Mom il {{when}}.\n\nSe la leggi, l'invio delle email funziona.",
   },
+  gate_access: {
+    subject: "Accesso con codice: {{label}}",
+    body: "Qualcuno è entrato nel sito con un codice d'accesso.\n\nCodice: {{code}}\nNome: {{label}}\nUtilizzi: {{uses}} su {{max}}\nData: {{when}}\n\nWorking Mom",
+  },
   new_registration: {
     subject: "Nuova registrazione: {{name}}",
     body: "Si è registrata una nuova persona sulla piattaforma.\n\nNome: {{name}}\nEmail: {{email}}\nData: {{when}}\n\nQuesto messaggio non contiene dati sulla salute né risposte al questionario.\n\nWorking Mom",
