@@ -1,4 +1,4 @@
-# Collaudo online su Render (dati finti). Piano Starter (sempre acceso), server a Francoforte: il database di prova si ricrea da solo ai riavvii.
+# Collaudo online su Render (dati finti). Piano Starter (sempre acceso), server a Francoforte: il database sta su un disco persistente.
 services:
   - type: web
     name: workingmom
@@ -8,6 +8,11 @@ services:
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm run render:start
     healthCheckPath: /
+    # Disco persistente: iscrizioni, codici d'accesso e dati restano anche dopo deploy e riavvii.
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 22.16.0
@@ -15,6 +20,10 @@ services:
         value: file:./data/wm.db
       - key: APP_URL
         value: https://app.workingmom.it
+      - key: ACCESS_GATE
+        value: "1"
+      - key: ACCESS_MASTER_CODE
+        sync: false
       - key: DEMO_MODE
         value: "1"
       - key: DEMO_2FA_CODE

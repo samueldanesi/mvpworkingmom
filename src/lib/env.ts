@@ -19,6 +19,9 @@ export const env = {
         from: process.env.SMTP_FROM ?? process.env.SMTP_USER ?? "info@workingmom.it",
       }
     : null,
+  /** Schermata con codice d'accesso davanti a tutto il sito (collaudo riservato). Il codice "master" entra sempre. */
+  accessGate: process.env.ACCESS_GATE === "1",
+  accessMasterCode: process.env.ACCESS_MASTER_CODE ?? "",
   demoMode: process.env.DEMO_MODE === "1",
   platformFeePct: int(process.env.PLATFORM_FEE_PCT, 30), // commissione sulle consulenze
   cancelNoticeHours: int(process.env.CANCEL_NOTICE_HOURS, 24), // U-11

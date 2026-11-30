@@ -13,6 +13,7 @@ const ADMIN_NAV: { href: string; label: string; perm?: Permission }[] = [
   { href: "/admin/gdpr", label: "GDPR", perm: "gdpr.handle" },
   { href: "/admin/audit", label: "Accessi", perm: "audit.view" },
   { href: "/admin/emails", label: "Email", perm: "templates.edit" },
+  { href: "/admin/access", label: "Codici accesso", perm: "staff.manage" },
   { href: "/admin/integrations", label: "Integrazioni", perm: "staff.manage" },
   { href: "/admin/settings", label: "Regole e ruoli", perm: "staff.manage" },
 ];

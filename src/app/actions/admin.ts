@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import {
   accessCodes,
+  gateCodes,
   appointments,
   clinicalReports,
   companies,
@@ -23,6 +24,7 @@ import {
   type Role,
 } from "@/db";
 import { audit } from "@/lib/audit";
+import { newCode } from "@/lib/gate";
 import { readableCode } from "@/lib/crypto";
 import { env } from "@/lib/env";
 import { done, fail, field, fields, num } from "@/lib/flash";
@@ -379,4 +381,29 @@ export async function verifyBackupAction(fd: FormData) {
   }
   await audit(u, "backup_verified", "system", name);
   done("/admin/integrations", msg!);
+}
+
+/* ── codici d'accesso al collaudo ── */
+export async function createAccessCodesAction(fd: FormData) {
+  const u = await requireStaff("staff.manage");
+  const n = Math.min(50, Math.max(1, Number(field(fd, "count")) || 1));
+  const maxUses = Math.min(100, Math.max(1, Number(field(fd, "maxUses")) || 1));
+  const label = field(fd, "label").trim().slice(0, 80);
+  for (let i = 0; i < n; i++) {
+    await db.insert(gateCodes).values({ code: newCode(), label: n === 1 ? label : label ? `${label} ${i + 1}` : "", maxUses });
+  }
+  await audit(u, "access_codes_created", "access_code", String(n));
+  done("/admin/access", `${n} ${n === 1 ? "codice creato" : "codici creati"}.`);
+}
+
+export async function accessCodeAction(fd: FormData) {
+  const u = await requireStaff("staff.manage");
+  const id = field(fd, "id");
+  const op = field(fd, "op");
+  if (op === "revoke") await db.update(gateCodes).set({ revoked: true }).where(eq(gateCodes.id, id));
+  else if (op === "restore") await db.update(gateCodes).set({ revoked: false }).where(eq(gateCodes.id, id));
+  else if (op === "reset") await db.update(gateCodes).set({ uses: 0 }).where(eq(gateCodes.id, id));
+  else if (op === "delete") await db.delete(gateCodes).where(eq(gateCodes.id, id));
+  await audit(u, "access_code_" + op, "access_code", id);
+  done("/admin/access", "Fatto.");
 }

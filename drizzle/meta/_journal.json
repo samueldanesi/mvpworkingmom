@@ -29,6 +29,13 @@
       "when": 1794227629833,
       "tag": "0003_events",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1794300000000,
+      "tag": "0004_gate_codes",
+      "breakpoints": true
     }
   ]
 }

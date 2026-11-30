@@ -643,3 +643,16 @@ export const eventBookings = sqliteTable(
   },
   (t) => [uniqueIndex("event_company_unique").on(t.eventId, t.companyId)],
 );
+
+/** Codici d'accesso al collaudo: ogni tester riceve il suo; si possono creare, azzerare e revocare dall'area admin. */
+export const gateCodes = sqliteTable("gate_codes", {
+  id: id(),
+  code: text("code").notNull().unique(),
+  label: text("label").notNull().default(""),
+  /** Quante persone/dispositivi possono entrare con questo codice (1 = uso singolo). */
+  maxUses: integer("max_uses").notNull().default(1),
+  uses: integer("uses").notNull().default(0),
+  revoked: integer("revoked", { mode: "boolean" }).notNull().default(false),
+  createdAt: ts("created_at").notNull().$defaultFn(now),
+  lastUsedAt: ts("last_used_at"),
+});
