@@ -51,7 +51,7 @@ export default async function Home() {
           </div>
           <div className="relative min-h-[260px] md:min-h-[520px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/home.jpg" alt="Una madre al lavoro con il suo bambino in braccio" className="absolute inset-0 h-full w-full object-cover md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]" />
+            <img src="/img/home.jpg" alt="Una madre al lavoro con il suo bambino in braccio" className="absolute inset-0 h-full w-full object-cover object-[60%_center] md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]" />
           </div>
         </div>
       </section>
